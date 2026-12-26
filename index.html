@@ -26,6 +26,7 @@
     width: min(90vw, 440px);
     height: min(90vh, 680px);
     perspective: 1500px;
+    cursor: pointer;
     transition: transform 1.2s;
   }
 
@@ -90,9 +91,9 @@
       font-size: min(1.18rem, 2.6vh);  /* sized so the whole letter fits */
       background: linear-gradient(to right, #fffaf0 47%, #e9dfcc 50%, #fffaf0 53%);  /* the fold */
       clip-path: inset(0 0 0 50%);  /* hides the left page until it opens */
-      transition: clip-path 0.6s 0.6s;
+      transition: clip-path 0.6s;
     }
-    .card.open .inside { clip-path: inset(-40px); }
+    .card.open .inside { clip-path: inset(-40px); transition-delay: 0.6s; }
     .card.open { transform: translateX(50%); }  /* re-centers the open card */
   }
 </style>
@@ -124,8 +125,13 @@
 
   <script>
     const card = document.getElementById("card");
-    const cover = document.getElementById("cover");
-    cover.addEventListener("click", () => card.classList.add("open"));
+    const letter = document.querySelector(".inside");
+
+    // Each click opens or closes the card
+    card.addEventListener("click", () => {
+      const isOpen = card.classList.toggle("open");
+      if (isOpen) letter.scrollTop = 0;  // start at the top of the letter
+    });
   </script>
 </body>
 </html>
